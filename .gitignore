@@ -1,0 +1,14 @@
+# Environnements virtuels Python
+venv/
+.venv/
+env/
+
+# Fichiers Python
+__pycache__/
+*.py[cod]
+
+# Configuration VS Code
+.vscode/
+
+# Fichiers système
+.DS_Store
