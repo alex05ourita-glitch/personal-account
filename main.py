@@ -1,17 +1,17 @@
-import customtkinter as ctk
+import customtkinter as tk
 from tkinter import messagebox
 
 # Configuration générale
-ctk.set_appearance_mode("dark")
-ctk.set_default_color_theme("blue")
+tk.set_appearance_mode("dark")
+tk.set_default_color_theme("blue")
 
 
-class FinanceApp(ctk.CTk):
+class FinanceApp(tk.CTk):
 
     def __init__(self):
         super().__init__()
 
-        self.title("Personal Account - Gestion financière")
+        self.title("AlexApp")
         self.geometry("1100x700")
         self.minsize(900, 600)
 
@@ -37,7 +37,7 @@ class FinanceApp(ctk.CTk):
     # SIDEBAR
     def create_sidebar(self):
 
-        self.sidebar = ctk.CTkFrame(
+        self.sidebar = tk.CTkFrame(
             self,
             width=230,
             corner_radius=0,
@@ -48,7 +48,7 @@ class FinanceApp(ctk.CTk):
         self.sidebar.grid_propagate(False)
 
         # Logo / Nom
-        ctk.CTkLabel(
+        tk.CTkLabel(
             self.sidebar,
             text="PERSONAL\nACCOUNT",
             font=("Arial", 22, "bold"),
@@ -60,7 +60,7 @@ class FinanceApp(ctk.CTk):
         self.create_nav_button("Enregistrer recette", self.show_recette)
         self.create_nav_button("Enregistrer dépense", self.show_depense)
 
-        ctk.CTkLabel(
+        tk.CTkLabel(
             self.sidebar,
             text="GESTION FINANCIÈRE",
             font=("Arial", 10),
@@ -69,7 +69,7 @@ class FinanceApp(ctk.CTk):
 
     def create_nav_button(self, text, command):
 
-        button = ctk.CTkButton(
+        button = tk.CTkButton(
             self.sidebar,
             text=text,
             height=45,
@@ -86,7 +86,7 @@ class FinanceApp(ctk.CTk):
     # ZONE PRINCIPALE
     def create_main_area(self):
 
-        self.main_frame = ctk.CTkFrame(
+        self.main_frame = tk.CTkFrame(
             self,
             fg_color=self.bg_color,
             corner_radius=0
@@ -108,7 +108,7 @@ class FinanceApp(ctk.CTk):
 
         self.clear_page()
 
-        content = ctk.CTkFrame(
+        content = tk.CTkFrame(
             self.main_frame,
             fg_color="transparent"
         )
@@ -116,13 +116,13 @@ class FinanceApp(ctk.CTk):
         content.pack(fill="both", expand=True, padx=35, pady=30)
 
         # Titre
-        ctk.CTkLabel(
+        tk.CTkLabel(
             content,
             text="Dashboard",
             font=("Arial", 30, "bold")
         ).pack(anchor="w")
 
-        ctk.CTkLabel(
+        tk.CTkLabel(
             content,
             text="Vue générale de votre situation financière",
             text_color="gray",
@@ -130,7 +130,7 @@ class FinanceApp(ctk.CTk):
         ).pack(anchor="w", pady=(5, 30))
 
         # Cartes statistiques
-        cards_frame = ctk.CTkFrame(
+        cards_frame = tk.CTkFrame(
             content,
             fg_color="transparent"
         )
@@ -174,7 +174,7 @@ class FinanceApp(ctk.CTk):
         )
 
         # Zone inférieure
-        bottom = ctk.CTkFrame(
+        bottom = tk.CTkFrame(
             content,
             fg_color=self.card_color,
             corner_radius=12
@@ -182,13 +182,13 @@ class FinanceApp(ctk.CTk):
 
         bottom.pack(fill="both", expand=True, pady=25)
 
-        ctk.CTkLabel(
+        tk.CTkLabel(
             bottom,
             text="Activités récentes",
             font=("Arial", 18, "bold")
         ).pack(anchor="w", padx=20, pady=20)
 
-        ctk.CTkLabel(
+        tk.CTkLabel(
             bottom,
             text="Aucune transaction enregistrée pour le moment.",
             text_color="gray"
@@ -197,7 +197,7 @@ class FinanceApp(ctk.CTk):
     # CARTES STATISTIQUES
     def create_card(self, parent, title, value, color, row, column):
 
-        card = ctk.CTkFrame(
+        card = tk.CTkFrame(
             parent,
             fg_color=self.card_color,
             corner_radius=12,
@@ -214,14 +214,14 @@ class FinanceApp(ctk.CTk):
 
         card.grid_propagate(False)
 
-        ctk.CTkLabel(
+        tk.CTkLabel(
             card,
             text=title,
             font=("Arial", 13),
             text_color="gray"
         ).pack(anchor="w", padx=20, pady=(20, 10))
 
-        ctk.CTkLabel(
+        tk.CTkLabel(
             card,
             text=value,
             font=("Arial", 25, "bold"),
@@ -243,21 +243,21 @@ class FinanceApp(ctk.CTk):
 
         self.clear_page()
 
-        content = ctk.CTkFrame(
+        content = tk.CTkFrame(
             self.main_frame,
             fg_color="transparent"
         )
 
         content.pack(fill="both", expand=True, padx=40, pady=35)
 
-        ctk.CTkLabel(
+        tk.CTkLabel(
             content,
             text=title,
             font=("Arial", 28, "bold"),
             text_color=color
         ).pack(anchor="w", pady=(0, 30))
 
-        form = ctk.CTkFrame(
+        form = tk.CTkFrame(
             content,
             fg_color=self.card_color,
             corner_radius=12
@@ -268,13 +268,13 @@ class FinanceApp(ctk.CTk):
         form.pack_propagate(False)
         form.configure(height=400)
 
-        ctk.CTkLabel(
+        tk.CTkLabel(
             form,
             text="Montant (Ar)",
             font=("Arial", 14)
         ).pack(anchor="w", padx=25, pady=(25, 5))
 
-        amount = ctk.CTkEntry(
+        amount = tk.CTkEntry(
             form,
             placeholder_text="Ex : 50000",
             height=40
@@ -282,13 +282,13 @@ class FinanceApp(ctk.CTk):
 
         amount.pack(fill="x", padx=25)
 
-        ctk.CTkLabel(
+        tk.CTkLabel(
             form,
             text="Description",
             font=("Arial", 14)
         ).pack(anchor="w", padx=25, pady=(20, 5))
 
-        description = ctk.CTkEntry(
+        description = tk.CTkEntry(
             form,
             placeholder_text="Description de la transaction",
             height=40
@@ -296,13 +296,13 @@ class FinanceApp(ctk.CTk):
 
         description.pack(fill="x", padx=25)
 
-        ctk.CTkLabel(
+        tk.CTkLabel(
             form,
             text="Catégorie",
             font=("Arial", 14)
         ).pack(anchor="w", padx=25, pady=(20, 5))
 
-        category = ctk.CTkComboBox(
+        category = tk.CTkComboBox(
             form,
             values=[
                 "Salaire",
@@ -321,7 +321,7 @@ class FinanceApp(ctk.CTk):
             if not amount.get() or not description.get():
                 messagebox.showwarning(
                     "Attention",
-                    "Veuillez remplir les champs obligatoires."
+                    "Veuillez tklir les champs obligatoires."
                 )
                 return
 
@@ -347,7 +347,7 @@ class FinanceApp(ctk.CTk):
             amount.delete(0, "end")
             description.delete(0, "end")
 
-        ctk.CTkButton(
+        tk.CTkButton(
             form,
             text="Enregistrer",
             height=45,
